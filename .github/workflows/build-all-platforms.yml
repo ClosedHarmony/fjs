@@ -35,6 +35,15 @@ env:
   ANDROID_COMPAT_FLUTTER_VERSION: 3.44.0
 
 jobs:
+  publish-ohos-precompiled:
+    needs: publish-precompiled
+    if: github.event_name != 'pull_request'
+    uses: ./.github/workflows/precompile-ohos.yml
+    permissions:
+      contents: write
+    secrets:
+      PRECOMPILE_BINARIES_PRIVATE_KEY: ${{ secrets.PRECOMPILE_BINARIES_PRIVATE_KEY }}
+
   publish-precompiled:
     needs: quality
     if: github.event_name != 'pull_request'
